@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html style="height: 100%">
+<head>
+    <meta charset="utf-8">
+    <title>ECharts</title>
+    <!-- 引入 ECharts 文件 -->
+    <script src="echarts.min.js"></script>
+    <style>
+        body {
+            height: 100%;
+            margin: 0;
+            background-color: #000E30; /* 设置背景颜色 */
+            color: white; /* 设置文字颜色为白色 */
+        }
+
+        #container {
+            height: 250px;
+            margin: 0 auto; /* 居中显示 */
+        }
+    </style>
+</head>
+<body style="height: 100%; margin: 0">
+    <!-- 为 ECharts 准备一个具备大小（宽高）的 DOM -->
+    <div id="container"></div>
+    <script type="text/javascript">
+        // 基于准备好的dom，初始化echarts实例
+        var myChart = echarts.init(document.getElementById('container'));
+
+        // 指定图表的配置项和数据
+        var option = {
+            title: {
+                text: '生活设施统计',
+                left: 'center', // 调整标题位置到中间
+                top: '20px', // 将标题向下移动
+                textStyle: { // 设置标题文字样式
+                    color: 'white' // 设置标题文字颜色为白色
+                }
+            },
+            tooltip: {
+                formatter: '{a} <br/>{b} : {c}',
+                textStyle: {
+                    color: 'white'
+                }
+            },
+            legend: {
+                data: ['Counts'],
+                textStyle: {
+                    color: 'white'
+                }
+            },
+            xAxis: {
+                data: ["餐饮服务", "购物服务", "体育休闲服务"],
+                axisLabel: {
+                    color: 'white'
+                }
+            },
+            yAxis: {
+                axisLabel: {
+                    color: 'white'
+                }
+            },
+            series: [{
+                name: 'Counts',
+                type: 'bar',
+                data: [],
+                itemStyle: {
+                    color: function (params) {
+                        // 根据数据索引设置颜色
+                        if (params.dataIndex === 0) {
+                            return 'blue';
+                        } else if (params.dataIndex === 1) {
+                            return 'green';
+                        } else {
+                            return '#ccc'; // 其他颜色
+                        }
+                    }
+                },
+                label: {
+                    show: true,
+                    position: 'top',
+                    color: 'white'
+                }
+            }]
+        };
+
+        // 使用刚指定的配置项和数据显示图表。
+        myChart.setOption(option);
+
+        // 从classification_counts.json文件中读取数据
+        $(function () {
+            $.ajax({
+                url: "http://localhost:8080/classification_counts.json",
+                type: "GET",
+                dataType: "json",
+                success: function (data) {
+                    myChart.setOption({
+                        series: [{
+                            data: [Count1, Count2, Count3],
+                            itemStyle: {
+                                color: function (params) {
+                                    if (params.dataIndex === 0) {
+                                        return 'blue';
+                                    } else if (params.dataIndex === 1) {
+                                        return 'green';
+                                    } else {
+                                        return '#ccc'; // 其他颜色
+                                    }
+                                }
+                            },
+                            label: {
+                                show: true,
+                                position: 'top',
+                                color: 'white'
+                            }
+                        }]
+                    });
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("Error fetching data: ", textStatus, errorThrown);
+                    alert("无法加载数据，请检查网络连接或服务器配置。");
+                
+                }
+            })
+        })
+    </script>
+</body>
+</html>

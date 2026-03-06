@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>ECharts</title>
+    <!-- 引入 echarts.js -->
+    <script src="echarts.min.js"></script>
+</head>
+<body>
+    <!-- 为ECharts准备一个具备大小（宽高）的Dom -->
+    <div id="main" style="width: 600px;height:400px;"></div>
+    <script type="text/javascript">
+        // 基于准备好的dom，初始化echarts实例
+        var myChart = echarts.init(document.getElementById('main'));
+
+        // 指定图表的配置项和数据
+        var option = {
+
+            title:{
+				link:'https://echarts.apache.org/zh/option.html#title',
+            	text:'成绩显示',
+            	textStyle:{
+            		color:'orange'
+            	},
+				borderWidth:5,
+				borderColor:'orange',
+				borderRadius:20,
+				left:150
+            },
+			toolbox: {
+			    show: true,
+			    feature: {
+			      dataZoom: {
+			        yAxisIndex: "none"
+			      },
+			      dataView: {
+			        readOnly: false
+			      },
+			      magicType: {
+			        type: ["line", "bar"]
+			      },
+			      restore: {},
+			      saveAsImage: {}
+			    }
+			},
+			legend: {
+			      type: "scroll"
+			},
+            tooltip: {
+				trigger:'item',
+				triggerOn:'mousemove',
+				// formatter:'{b}:{c}',
+				formatter:function(arg){
+					console.log(arg)
+					return arg.name + '的成绩是：' + arg.data
+				}
+			},
+			color: ["blue", "green"],
+			dataset: {
+			    source: [
+			      ["姓名", "张三","李四","王五","闰土","小明","茅台","二妞","大强"],
+			      ["语文", 88,92,63,77,94,80,72,86],
+			      ["数学", 96,52,72,25,85,58,83,73],
+			    ]
+			  },
+            legend: {},
+            xAxis: {
+                type: "category",
+                axisTick: {
+                  show: false
+                }
+              },
+            yAxis: {},
+            series: [{
+                type: "bar",
+                seriesLayoutBy: "row"
+              }, {
+                type: "bar",
+                seriesLayoutBy: "row"
+              }]
+
+        };
+
+        // 使用刚指定的配置项和数据显示图表。
+        myChart.setOption(option);
+    </script>
+</body>
+</html>
